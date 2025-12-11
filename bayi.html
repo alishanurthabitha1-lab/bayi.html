@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<head>
+    <title>Baby Shoop - Little Sunshine</title>
+    <style>
+        *, html{
+            padding: 0;
+            margin: 0;
+            scroll-behavior: smooth;
+        }
+
+        body{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        nav{
+            background-color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            position: fixed;
+            top: 0;
+            width: 97%;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .kotakawal{
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            color:#af8d95; 
+            font-size: 22px; 
+        }
+
+        nav img{
+            border-radius: 50px;
+        }
+
+        nav ul{
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav li a{
+            text-decoration: none;
+            color: rgb(131, 90, 90);
+            font-size: 18px;     
+        }
+
+        nav li a:hover{
+            color: rgb(202, 164, 170);
+            border-bottom: 2px solid rgb(95, 76, 79);
+        }
+
+        .kotak{
+            background: linear-gradient(to bottom, #ffe6ec, #fff5f7, #ffffff);
+        }
+
+        section{
+            scroll-margin-top: 90px; /* Supaya tidak tertutup navbar saat di klik */
+        }
+
+        #beranda{
+            margin-top: 90px;
+            background-image: url(https://i.pinimg.com/1200x/eb/81/2b/eb812bd540a87b276fa8df942e23d576.jpg);
+            background-size: cover;
+            height: 520px;
+        }
+
+        .name{
+            color: white;
+            text-align: center;
+            padding-top: 200px;
+            font-size: 25px;
+            text-shadow: #af8d95 2px 2px 4px;
+        }
+
+        #tentang, #produk, #kontak{
+            text-align: center;
+            color: rgb(177, 154, 154);
+            text-shadow: #fffafb 2px 2px 4px;
+            padding-top: 70px;
+        }
+
+        #tentang h2, #produk h2, #kontak h2{
+            font-size: 40px;
+            margin-bottom: 30px;
+        }
+
+        #tentang p{
+            font-size: 18px;
+            line-height: 1.7;
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+        }
+
+        /* TABEL JAM OPERASIONAL */
+        .table-operasional {
+            margin: 30px auto;
+            border-collapse: collapse;
+            width: 60%;
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+        
+        .table-operasional th {
+            background-color: #e8bdc7;
+            color: white;
+            padding: 12px;
+            font-size: 18px;
+        }
+        
+        .table-operasional td {
+            padding: 12px;
+            border: 1px solid #e8bdc7;
+            color: #6b5b5b;
+            font-size: 16px;
+        }
+
+
+        /* PRODUCT SECTION */
+        .container{
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: #fafafa;
+            border-radius: 10px;
+            box-shadow: 0 0 6px rgba(0,0,0,0.1);
+            padding: 15px;
+            width: 220px;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .card h2 {
+            font-size: 190px;
+            margin-top: 10px;
+            color: #333;
+        }
+
+        .card p {
+            color: #444;
+            font-size: 14px;
+            margin: 5px 0 10px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .btn {
+            padding: 7px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #fff;
+        }
+
+        .detail {
+            background-color: #af8d95;
+        }
+
+        .beli {
+            background-color: #e8bdc7;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        /* CONTACT */
+        .kontak{
+            margin: 50px auto;
+            width: 80%;
+            background-color: white;
+            padding: 20px;
+            border:#af8d95 1px solid;
+            border-radius: 8px;
+        }
+
+        input, textarea{
+            width: 98%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border: #af8d95 1px solid;
+            background-color: #e8bdc7;
+            border-radius: 10px;
+        }
+
+        button{
+            background-color: #e8bdc7;
+            border: #af8d95 1px solid;
+            color: white;
+            padding: 12px;
+            border-radius: 40px;
+            width: 200px;
+            display: block;
+            margin: auto;
+        }
+
+        button:hover{
+            background-color: #ffffff;
+            color: #af8d95;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="kotakawal">
+            <img src="https://i.pinimg.com/736x/d3/0e/55/d30e55987862077d3b33d49072694c44.jpg" width="60px" height="60px" alt="iconbaby">
+            <h2>LITTLE SHUNSHINE</h2>
+        </div>
+        <ul>
+            <li><a href="#beranda">Home</a></li>
+            <li><a href="#tentang">About Us</a></li>
+            <li><a href="#produk">Product</a></li>
+            <li><a href="#kontak">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="kotak">
+
+    <section id="beranda">
+        <div class="name">
+        <h2> WELCOME TO LITTLE SUNSHINE</h2>
+        <p>Tempat terbaik untuk memenuhi semua kebutuhan buah hati Anda!</p>
+        </div>
+    </section>
+
+    <section id="tentang">
+        <h2>About Us</h2> 
+        <p>Welcome to Little Sunshine —  Kami menyediakan Berbagai macam perlengkapan bayi 
+        dengan berkualitas tinggi dengan harga terjakau yang memberikan kenyaman dan keamanan untuk buah hati Anda.<br><br>
+        Kami menjual mulai dari pakaian bayi berbahan lembut dan nyaman, perlengkapan mandi serta
+            mainan edukatif yang tersedia dalam berbagai pilihan merek terpercaya.<br>
+        <br>Di Little Sunshine, kami memahami bahwa setiap momen tumbuh kembang si kecil sangat berharga.
+            Oleh karna itu, kami selalu memastikan bahwa setiap produk yang kami tawarkan aman,
+            bersertifikasi, dan ramah untuk kulit si kecil.<br>
+
+            <br><br>
+
+<h3 style="color:#af8d95; margin-bottom:15px;">Jam Operasional</h3>
+<table border="2" cellpadding="5"></table>
+<table class="table-operasional">
+    <tr bgcolor="#e8bdc7" align="center">
+        <th>Hari</th>
+        <th>Jam Buka</th>
+    </tr>
+    <tr>
+        <td>Senin - Jumat</td>
+        <td>08.00 - 20.00</td>
+    </tr>
+    <tr>
+        <td>Sabtu</td>
+        <td>08.00 - 18.00</td>
+    </tr>
+    <tr>
+        <td>Minggu / Libur Nasional</td>
+        <td>Tutup</td>
+    </tr>
+</table>
+
+    </section>
+
+    <section id="produk">
+        <h2>Our Product - Little Sunshine</h2>
+
+        <div class="container">
+
+            <div class="card">
+                <img src="https://i.pinimg.com/1200x/79/bc/da/79bcda297ab676a69936fd40a7b6debc.jpg" alt="baby ootd hellokity">
+                <h3>Dress Bayi</h3>
+                <p>Rp 150.000,00</p>
+                <div class="btn-container">
+                    <button class="btn detail">Details</button>
+                </div>
+            </div>
+    <div class="card">
+                <img src="https://i.pinimg.com/736x/19/70/c5/1970c595a606dd5cdc197536161fd6f3.jpg" alt="mainan anak">
+                <h3>Mainan Anak</h3>
+                <p>Rp 350.000,00</p>
+                <div class="btn-container">
+                    <button class="btn detail">Details</button>
+                </div>
+            </div>
+    <div class="card">
+                <img src="https://i.pinimg.com/736x/73/d9/8c/73d98c801c8f8245a49de308112e6d3a.jpg" alt="Sepatu kelinci">
+                <h3>Sepatu Kelinci</h3>
+                <p>Rp 50.000,00</p>
+                <div class="btn-container">
+                    <button class="btn detail">Details</button>
+                </div>
+            </div>
+    <div class="card">
+                <img src="https://i.pinimg.com/736x/16/59/9c/16599ce19c567a2f2b67ef5f65e4d9a1.jpg" alt="Baby Chair">
+                <h3>Stroller Bayi</h3>
+                <p>Rp 500.000,00</p>
+                <div class="btn-container">
+                    <button class="btn detail">Details</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="kontak">
+        <h2>Contact Us - Little Shunshine</h2>
+
+        <div class="kontak">
+            <p>No. Telp : +6288274353796</p>
+            <p>Email : LittleSunshine.Official@gmail.com</p><br>
+
+            <input type="text" name="nama" placeholder="enter your name"><br>
+            <input type="email" name="email" placeholder="enter your email"><br>
+
+          <select name="pilihan_produk">
+        <option value="">-- pilih produk yang ingin dibeli --</option>
+        <option value="Dress Bayi">Dress Bayi</option>
+        <option value="Mainan Anak">Mainan Anak</option>
+        <option value="Sepatu Kelinci">Sepatu Kelinci</option>
+        <option value="Stroller Bayi">Stroller Bayi</option>
+    </select><br><br>
+
+    <select name="pilih_metode">
+        <option value="">-- Pilih Metode Pembayaran --</option>
+        <option value="Dana">Dana</option>
+        <option value="Gopay">Gopay</option>
+        <option value="Transfer">Transfer Bank</option>
+        <option value="COD">COD</option>
+        </select><br><br>
+
+<!-- Total Pembayaran -->
+<input type="text" id="total" placeholder="Total pembayaran" readonly>
+
+            <textarea name="keluhan" rows="3" placeholder="enter your complaint or suggestion"></textarea>
+            <button type="submit">Submit</button>
+        </div>
+    </section>
+
+    </div>
+
+    <script>
+// --- Data Produk (Harga + Detail) --- //
+const produkData = {
+    "Dress Bayi": {
+        harga: 150000,
+        deskripsi: "Dress bayi cantik dengan desain lembut dan elegan, dibuat dari bahan katun premium yang sangat nyaman untuk kulit sensitif bayi. Dress ini hadir dengan motif lucu dan warna pastel yang menenangkan, cocok digunakan untuk acara spesial maupun pemakaian sehari-hari..",
+        stok: "Ready 12 pcs"
+    },
+    "Mainan Anak": {
+        harga: 350000,
+        deskripsi: "Mainan edukatif berbentuk boneka binatang yang lucu dan empuk. Dirancang untuk membantu perkembangan motorik anak sekaligus memberikan rasa aman saat bermain. Dengan bahan yang lembut serta rangka yang kokoh, mainan ini sangat cocok untuk anak usia 1–5 tahun.",
+    },
+    "Sepatu Kelinci": {
+        harga: 50000,
+        deskripsi: "Sepatu bayi dengan desain kelinci menggemaskan, dibuat dari bahan yang empuk dan ringan. Sepatu ini dirancang khusus agar nyaman dan aman untuk langkah pertama si kecil. Sol yang fleksibel membantu anak belajar berjalan dengan lebih stabil.",
+        stok: "Ready 20 pcs"
+    },
+    "Stroller Bayi": {
+        harga: 500000,
+        deskripsi: "Stroller bayi premium dengan rangka kuat namun tetap ringan. Dilengkapi bantalan empuk, sabuk pengaman, serta kanopi pelindung, stroller ini memberikan pengalaman berkendara yang aman dan nyaman untuk si kecil. Cocok untuk digunakan di dalam maupun luar ruangan.",
+        stok: "Ready 3 pcs"
+    }
+};
+
+
+// --- DETAIL SAAT PILIH PRODUK DI FORM --- //
+document.querySelector("select[name='pilihan_produk']").addEventListener("change", function() {
+    let produk = this.value;
+    let totalField = document.getElementById("total");
+
+    if (produkData[produk]) {
+        totalField.value = "Rp " + produkData[produk].harga.toLocaleString("id-ID");
+    } else {
+        totalField.value = "";
+    }
+});
+
+
+// --- TOMBOL DETAILS PADA KARTU PRODUK --- //
+const detailButtons = document.querySelectorAll(".btn.detail");
+
+detailButtons.forEach((btn, index) => {
+    btn.addEventListener("click", () => {
+
+        // ambil nama produk berdasarkan kartu ke-index
+        const card = btn.closest(".card");
+        const namaProduk = card.querySelector("h3").innerText;
+
+        if (produkData[namaProduk]) {
+            const p = produkData[namaProduk];
+
+            alert(
+                "📌 DETAIL PRODUK\n\n" +
+                "Nama Produk: " + namaProduk + "\n" +
+                "Harga: Rp " + p.harga.toLocaleString("id-ID") + "\n" +
+                "Stok: " + p.stok + "\n" +
+                "Deskripsi: " + p.deskripsi
+            );
+        }
+    });
+});
+
+
+// --- SUBMIT FORM --- //
+document.querySelector("button[type='submit']").addEventListener("click", function(event){
+    event.preventDefault();
+
+    let nama = document.querySelector("input[name='nama']").value;
+    let email = document.querySelector("input[name='email']").value;
+    let produk = document.querySelector("select[name='pilihan_produk']").value;
+    let metode = document.querySelector("select[name='pilih_metode']").value;
+    let pesan = document.querySelector("textarea[name='keluhan']").value;
+
+    // Validasi
+    if (nama === "" || email === "" || produk === "" || metode === "") {
+        alert("Harap isi semua data termasuk produk & metode pembayaran.");
+        return;
+    }
+
+    let total = produkData[produk].harga;
+
+    // RINGKASAN PESANAN
+    alert(
+        "📦 RINGKASAN PESANAN ANDA\n\n" +
+        "Nama: " + nama + "\n" +
+        "Email: " + email + "\n" +
+        "Produk: " + produk + "\n" +
+        "Metode Pembayaran: " + metode + "\n" +
+        "Total Pembayaran: Rp " + total.toLocaleString("id-ID") + "\n" +
+        "Pesan Tambahan: " + pesan + "\n\n" +
+        "Terima kasih telah berbelanja di LITTLE SUNSHINE! 😊"
+    );
+});
+</script> 
+</body>
+</html>
